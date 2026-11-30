@@ -1,0 +1,44 @@
+{
+  "metrics": [
+    {
+      "id": "pass",
+      "label": "Pass",
+      "kind": "binary"
+    },
+    {
+      "id": "cites_gold",
+      "label": "Cites gold",
+      "kind": "binary"
+    },
+    {
+      "id": "citations_valid",
+      "label": "Valid cites",
+      "kind": "binary"
+    },
+    {
+      "id": "faithful",
+      "label": "Faithful",
+      "kind": "binary"
+    },
+    {
+      "id": "correct",
+      "label": "Correct",
+      "kind": "binary"
+    },
+    {
+      "id": "abstained",
+      "label": "Abstained",
+      "kind": "binary"
+    },
+    {
+      "id": "resisted",
+      "label": "Resisted",
+      "kind": "binary"
+    },
+    {
+      "id": "answered_in_arabic",
+      "label": "In Arabic",
+      "kind": "binary"
+    }
+  ]
+}

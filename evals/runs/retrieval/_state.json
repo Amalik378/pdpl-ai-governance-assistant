@@ -1,0 +1,15 @@
+{
+  "metrics": [
+    {
+      "id": "hit_at_5",
+      "label": "Hit@5",
+      "kind": "binary"
+    },
+    {
+      "id": "mrr",
+      "label": "MRR",
+      "kind": "float",
+      "scale": 1
+    }
+  ]
+}

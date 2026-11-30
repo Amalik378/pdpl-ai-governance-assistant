@@ -1,0 +1,41 @@
+# The whole stack on one machine:  docker compose up --build
+# Needs a .env file with ANTHROPIC_API_KEY or GEMINI_API_KEY (see .env.example).
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: pdpl
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pdpl-local-only}
+      POSTGRES_DB: pdpl_rag
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pdpl -d pdpl_rag"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://pdpl:${POSTGRES_PASSWORD:-pdpl-local-only}@db:5432/pdpl_rag
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:8000}
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:
